@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Static pages sitemap -->
+  <sitemap>
+    <loc>https://www.goldstandardcars.co.ke/sitemap-pages.xml</loc>
+    <lastmod>2026-12-16</lastmod>
+  </sitemap>
+  <!-- Dynamic vehicle/product pages sitemap (served by API) -->
+  <sitemap>
+    <loc>https://www.goldstandardcars.co.ke/api/sitemap-products.xml</loc>
+    <lastmod>2026-12-16</lastmod>
+  </sitemap>
+</sitemapindex>

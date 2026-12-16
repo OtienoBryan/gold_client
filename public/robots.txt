@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /account
+Disallow: /orders
+Disallow: /cart
+
+Sitemap: https://www.drinksavenue.co.ke/sitemap.xml
+Sitemap: https://www.drinksavenue.co.ke/api/sitemap-products.xml
+Host: www.drinksavenue.co.ke

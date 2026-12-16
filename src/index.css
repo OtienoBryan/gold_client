@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes loader-wave {
+  0%, 100% { transform: scaleY(0.4); }
+  50%       { transform: scaleY(1);   }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    /* #5C4033 -> hsl(19 28% 28%) */
+    --primary: 0 0% 3.9%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 3.9%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 0 0% 90%;
+    --accent-foreground: 0 0% 3.9%;
+
+    /* Match wine tones to primary brand color */
+    --wine: 0 0% 3.9%;
+    --wine-light: 0 0% 22%;
+    --gold: 45 100% 51%;
+    --gold-light: 50 100% 72%;
+    
+    --gradient-wine: linear-gradient(135deg, hsl(var(--wine)), hsl(var(--wine-light)));
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-light)));
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 4%), hsl(0 0% 14%), hsl(0 0% 24%), hsl(0 0% 8%));
+    /* Glossy black primary gradient */
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(0 0% 3%),
+      hsl(0 0% 14%),
+      hsl(0 0% 26%),
+      hsl(0 0% 12%),
+      hsl(0 0% 3%)
+    );
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 0 0% 20%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 15% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 0 20% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 0 20% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Keep brand consistent in dark mode */
+    --primary: 0 0% 16%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 0 0% 16%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 0 0% 25%;
+    --accent-foreground: 210 40% 98%;
+
+    --wine: 0 0% 18%;
+    --wine-light: 0 0% 22%;
+    --gold: 45 100% 55%;
+    --gold-light: 50 100% 75%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Keep gradient consistent in dark mode */
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(0 0% 3%),
+      hsl(0 0% 14%),
+      hsl(0 0% 26%),
+      hsl(0 0% 12%),
+      hsl(0 0% 3%)
+    );
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+
+/* ===== Glossy black finish ===== */
+@layer components {
+  :is(button, a, span, div)[class~="bg-primary"],
+  :is(button, a, span, div)[class~="bg-wine"],
+  :is(button, a, span, div)[class~="bg-gold"],
+  [class~="bg-gradient-primary"],
+  [class~="bg-gradient-gold"] {
+    background-image:
+      /* moving sheen band */
+      linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.4) 50%, transparent 65%),
+      /* glass highlight on the top half */
+      linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.06) 49%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.3) 100%),
+      /* metallic gold */
+      linear-gradient(135deg, hsl(0 0% 4%), hsl(0 0% 16%) 35%, hsl(0 0% 30%) 50%, hsl(0 0% 12%) 65%, hsl(0 0% 3%));
+    background-size: 250% 100%, 100% 100%, 100% 100%;
+    background-position: 150% 0, 0 0, 0 0;
+    background-repeat: no-repeat;
+    border-color: hsl(0 0% 0% / 0.8);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.45),
+      inset 0 -2px 4px rgba(0,0,0,0.6),
+      0 2px 8px rgba(0,0,0,0.45);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.6);
+    transition: background-position 0.7s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+
+  :is(button, a, span, div)[class~="bg-primary"]:hover,
+  :is(button, a, span, div)[class~="bg-wine"]:hover,
+  :is(button, a, span, div)[class~="bg-gold"]:hover,
+  [class~="bg-gradient-primary"]:hover,
+  [class~="bg-gradient-gold"]:hover {
+    background-position: -50% 0, 0 0, 0 0;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.6),
+      inset 0 -2px 4px rgba(0,0,0,0.6),
+      0 4px 14px rgba(0,0,0,0.6);
+  }
+
+  /* Shimmer for headings */
+  .text-gold-shine {
+    background: linear-gradient(90deg, hsl(0 0% 5%), hsl(0 0% 40%), hsl(0 0% 10%), hsl(0 0% 5%));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gold-shimmer 4s linear infinite;
+  }
+  @keyframes gold-shimmer { to { background-position: 200% center; } }
+}
+
+/* Auto-scrolling category row */
+.category-marquee {
+  animation: category-marquee 30s linear infinite;
+}
+.category-marquee:hover { animation-play-state: paused; }
+@keyframes category-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .category-marquee { animation: none; }
+}
