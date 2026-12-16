@@ -267,6 +267,22 @@ export default function Vehicles() {
     conditions: searchParams.get("condition")?.split(",").filter(Boolean) ?? [],
   });
 
+  // Keep local in sync when URL params change externally (e.g. nav bar filter)
+  useEffect(() => {
+    setLocal({
+      category: searchParams.get("category") ?? "",
+      subCategory: searchParams.get("subCategory") ?? "",
+      yearMin: searchParams.get("yearMin") ?? "",
+      yearMax: searchParams.get("yearMax") ?? "",
+      priceMin: searchParams.get("priceMin") ?? "",
+      priceMax: searchParams.get("priceMax") ?? "",
+      bodyTypes: searchParams.get("bodyType")?.split(",").filter(Boolean) ?? [],
+      fuels: searchParams.get("fuel")?.split(",").filter(Boolean) ?? [],
+      transmissions: searchParams.get("transmission")?.split(",").filter(Boolean) ?? [],
+      conditions: searchParams.get("condition")?.split(",").filter(Boolean) ?? [],
+    });
+  }, [searchParams]);
+
   const selectedCategory = useMemo(
     () => categories.find((c: any) => c.name.toLowerCase() === local.category.toLowerCase()),
     [categories, local.category]
@@ -418,9 +434,9 @@ export default function Vehicles() {
 
           {/* Mobile filter drawer */}
           {mobileFiltersOpen && (
-            <div className="fixed inset-0 z-50 md:hidden">
+            <div className="fixed inset-0 z-[200] md:hidden">
               <div className="absolute inset-0 bg-black/50" onClick={() => setMobileFiltersOpen(false)} />
-              <div className="absolute left-0 top-0 bottom-0 w-72 bg-white shadow-2xl flex flex-col">
+              <div className="absolute left-0 top-0 bottom-0 w-[85vw] max-w-xs bg-white shadow-2xl flex flex-col" style={{ height: '100dvh' }}>
                 <div className="flex items-center justify-between px-4 py-4 border-b border-gray-100">
                   <h2 className="font-bold text-gray-900 flex items-center gap-2">
                     <SlidersHorizontal className="h-4 w-4 text-yellow-500" />

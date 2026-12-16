@@ -30,6 +30,7 @@ const Navigation = () => {
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<"category" | "subCategory" | "year" | null>(null);
   const filterDropdownRef = useRef<HTMLDivElement>(null);
+  const mobileFilterDrawerRef = useRef<HTMLDivElement>(null);
   const [filters, setFilters] = useState({
     category: "",
     subCategory: "",
@@ -327,7 +328,11 @@ const Navigation = () => {
         setShowSuggestions(false);
         setSelectedSuggestionIndex(-1);
       }
-      if (filterDropdownRef.current && !filterDropdownRef.current.contains(event.target as Node)) {
+      if (
+        filterDropdownRef.current &&
+        !filterDropdownRef.current.contains(event.target as Node) &&
+        !mobileFilterDrawerRef.current?.contains(event.target as Node)
+      ) {
         setShowFilterDropdown(false);
         setOpenDropdown(null);
       }
@@ -627,97 +632,132 @@ const Navigation = () => {
               <ChevronDown className={`h-4 w-4 shrink-0 ml-2 transition-transform duration-200 ${showFilterDropdown ? "rotate-180" : ""}`} />
             </button>
 
-            {/* Expanded panel */}
-            {showFilterDropdown && (
-              <div className="mt-2 bg-white border border-gray-200 rounded-2xl shadow-lg overflow-hidden">
-
-                {/* Make */}
-                <div className="px-4 pt-4 pb-3 border-b border-gray-100">
-                  <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Make</p>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setFilters(f => ({ ...f, category: "", subCategory: "" }))}
-                      className={`px-3 py-2 rounded-lg text-sm font-medium border transition-colors text-left ${!filters.category ? "bg-wine text-white border-wine" : "bg-gray-50 text-gray-600 border-gray-200 hover:border-gray-300"}`}
-                    >Any</button>
-                    {apiCategories.filter((c: any) => c.isActive).map((c: any) => (
-                      <button
-                        key={c.id}
-                        type="button"
-                        onClick={() => setFilters(f => ({ ...f, category: c.name, subCategory: "" }))}
-                        className={`px-3 py-2 rounded-lg text-sm font-medium border transition-colors text-left truncate ${filters.category === c.name ? "bg-wine text-white border-wine" : "bg-gray-50 text-gray-600 border-gray-200 hover:border-gray-300"}`}
-                      >{c.name}</button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Model */}
-                <div className="px-4 pt-3 pb-3 border-b border-gray-100">
-                  <p className={`text-[10px] font-bold uppercase tracking-widest mb-2 ${filters.category ? "text-gray-400" : "text-gray-300"}`}>Model</p>
-                  {!filters.category ? (
-                    <p className="text-xs text-gray-400 italic">Select a make first</p>
-                  ) : filteredSubCategories.length === 0 ? (
-                    <p className="text-xs text-gray-400 italic">No models for this make</p>
-                  ) : (
-                    <div className="grid grid-cols-2 gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setFilters(f => ({ ...f, subCategory: "" }))}
-                        className={`px-3 py-2 rounded-lg text-sm font-medium border transition-colors text-left ${!filters.subCategory ? "bg-wine text-white border-wine" : "bg-gray-50 text-gray-600 border-gray-200 hover:border-gray-300"}`}
-                      >Any</button>
-                      {filteredSubCategories.map((s: any) => (
-                        <button
-                          key={s.id}
-                          type="button"
-                          onClick={() => setFilters(f => ({ ...f, subCategory: s.name }))}
-                          className={`px-3 py-2 rounded-lg text-sm font-medium border transition-colors text-left truncate ${filters.subCategory === s.name ? "bg-wine text-white border-wine" : "bg-gray-50 text-gray-600 border-gray-200 hover:border-gray-300"}`}
-                        >{s.name}</button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Year */}
-                <div className="px-4 pt-3 pb-4">
-                  <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Year</p>
-                  <div className="grid grid-cols-5 gap-1.5 max-h-28 overflow-y-auto">
-                    <button
-                      type="button"
-                      onClick={() => setFilters(f => ({ ...f, year: "" }))}
-                      className={`col-span-2 px-2 py-1.5 rounded-lg text-xs font-medium border transition-colors ${!filters.year ? "bg-wine text-white border-wine" : "bg-gray-50 text-gray-600 border-gray-200"}`}
-                    >Any year</button>
-                    {YEARS.map(y => (
-                      <button
-                        key={y}
-                        type="button"
-                        onClick={() => setFilters(f => ({ ...f, year: y }))}
-                        className={`px-1 py-1.5 rounded-lg text-xs font-medium border transition-colors ${filters.year === y ? "bg-wine text-white border-wine" : "bg-gray-50 text-gray-600 border-gray-200"}`}
-                      >{y}</button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Footer */}
-                <div className="flex gap-2 px-4 py-3 border-t border-gray-100 bg-gray-50">
-                  <button
-                    type="button"
-                    onClick={() => { clearFilters(); setShowFilterDropdown(false); }}
-                    className="flex-1 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-600 bg-white active:scale-95 transition-all"
-                  >Clear</button>
-                  <button
-                    type="button"
-                    onClick={() => { applyInlineFilter(); setShowFilterDropdown(false); }}
-                    className="flex-[2] py-2.5 rounded-xl bg-wine text-white text-sm font-semibold flex items-center justify-center gap-2 active:scale-95 transition-all"
-                  >
-                    <Search className="h-4 w-4" />
-                    Search{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </nav>
+
+      {/* Mobile Filter Drawer */}
+      {showFilterDropdown && (
+        <>
+          <div
+            className="fixed inset-0 z-[190] bg-black/50 md:hidden"
+            onClick={() => setShowFilterDropdown(false)}
+          />
+          <div
+            ref={mobileFilterDrawerRef}
+            className="fixed left-0 top-0 z-[200] flex flex-col bg-white md:hidden w-[85vw] max-w-xs shadow-2xl"
+            style={{ height: '100dvh' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between px-4 py-4 border-b border-gray-100">
+              <div className="flex items-center gap-2">
+                <SlidersHorizontal className="h-4 w-4 text-wine" />
+                <span className="text-sm font-bold text-gray-900">Filter Vehicles</span>
+                {activeFilterCount > 0 && (
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-wine text-white">
+                    {activeFilterCount}
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowFilterDropdown(false)}
+                className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+                aria-label="Close filters"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Scrollable filter sections */}
+            <div className="flex-1 overflow-y-auto">
+              {/* Make */}
+              <div className="px-4 pt-4 pb-3 border-b border-gray-100">
+                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Make</p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setFilters(f => ({ ...f, category: "", subCategory: "" }))}
+                    className={`px-3 py-2 rounded-lg text-sm font-medium border transition-colors text-left ${!filters.category ? "bg-wine text-white border-wine" : "bg-gray-50 text-gray-600 border-gray-200 hover:border-gray-300"}`}
+                  >Any</button>
+                  {apiCategories.filter((c: any) => c.isActive).map((c: any) => (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => setFilters(f => ({ ...f, category: c.name, subCategory: "" }))}
+                      className={`px-3 py-2 rounded-lg text-sm font-medium border transition-colors text-left truncate ${filters.category === c.name ? "bg-wine text-white border-wine" : "bg-gray-50 text-gray-600 border-gray-200 hover:border-gray-300"}`}
+                    >{c.name}</button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Model */}
+              <div className="px-4 pt-3 pb-3 border-b border-gray-100">
+                <p className={`text-[10px] font-bold uppercase tracking-widest mb-2 ${filters.category ? "text-gray-400" : "text-gray-300"}`}>Model</p>
+                {!filters.category ? (
+                  <p className="text-xs text-gray-400 italic">Select a make first</p>
+                ) : filteredSubCategories.length === 0 ? (
+                  <p className="text-xs text-gray-400 italic">No models for this make</p>
+                ) : (
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setFilters(f => ({ ...f, subCategory: "" }))}
+                      className={`px-3 py-2 rounded-lg text-sm font-medium border transition-colors text-left ${!filters.subCategory ? "bg-wine text-white border-wine" : "bg-gray-50 text-gray-600 border-gray-200 hover:border-gray-300"}`}
+                    >Any</button>
+                    {filteredSubCategories.map((s: any) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setFilters(f => ({ ...f, subCategory: s.name }))}
+                        className={`px-3 py-2 rounded-lg text-sm font-medium border transition-colors text-left truncate ${filters.subCategory === s.name ? "bg-wine text-white border-wine" : "bg-gray-50 text-gray-600 border-gray-200 hover:border-gray-300"}`}
+                      >{s.name}</button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Year */}
+              <div className="px-4 pt-3 pb-4">
+                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Year</p>
+                <div className="grid grid-cols-5 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setFilters(f => ({ ...f, year: "" }))}
+                    className={`col-span-2 px-2 py-1.5 rounded-lg text-xs font-medium border transition-colors ${!filters.year ? "bg-wine text-white border-wine" : "bg-gray-50 text-gray-600 border-gray-200"}`}
+                  >Any year</button>
+                  {YEARS.map(y => (
+                    <button
+                      key={y}
+                      type="button"
+                      onClick={() => setFilters(f => ({ ...f, year: y }))}
+                      className={`px-1 py-1.5 rounded-lg text-xs font-medium border transition-colors ${filters.year === y ? "bg-wine text-white border-wine" : "bg-gray-50 text-gray-600 border-gray-200"}`}
+                    >{y}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="flex gap-2 px-4 py-3 border-t border-gray-100 bg-gray-50">
+              <button
+                type="button"
+                onClick={() => clearFilters()}
+                className="flex-1 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-600 bg-white active:scale-95 transition-all"
+              >Clear</button>
+              <button
+                type="button"
+                onClick={() => { applyInlineFilter(); setShowFilterDropdown(false); }}
+                className="flex-[2] py-2.5 rounded-xl bg-wine text-white text-sm font-semibold flex items-center justify-center gap-2 active:scale-95 transition-all"
+              >
+                <Search className="h-4 w-4" />
+                Search{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+              </button>
+            </div>
+          </div>
+        </>
+      )}
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (

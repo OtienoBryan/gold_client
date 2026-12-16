@@ -10,6 +10,7 @@ import { PageLoader } from "@/components/ui/page-loader";
 import { createLazyComponent } from "@/components/LazyWrapper";
 import { resourcePreloader, CRITICAL_IMAGES, CRITICAL_ROUTES } from "@/services/preloader";
 import FloatingContactButtons from "@/components/FloatingContactButtons";
+import { InstallPrompt } from "@/components/InstallPrompt";
 
 // Tree-shaken out of production bundle entirely
 const PerformanceMonitor = import.meta.env.DEV
@@ -122,6 +123,7 @@ const App = () => {
                 <Route path="*" element={<NotFound />} />
               </Routes>
               <FloatingContactButtons />
+              <InstallPrompt />
               <PerformanceMonitor showMetrics={process.env.NODE_ENV === 'development'} />
               <DevTools />
             </BrowserRouter>
