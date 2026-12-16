@@ -47,7 +47,7 @@ export function InstallPrompt() {
 
         <div className="px-4 py-3 flex items-center gap-3">
           {/* Icon */}
-          <div className="w-10 h-10 shrink-0 rounded-xl bg-black border border-white/10 overflow-hidden">
+          <div className="w-10 h-10 shrink-0 rounded-xl bg-black border border-white/10 overflow-hidden flex items-center justify-center">
             <img
               src="/logo-gold-standard-cars.png"
               alt="Gold Standard Cars"
