@@ -736,11 +736,12 @@ const Home = memo(() => {
                     </div>
                   )}
 
-                  {/* Slogan overlay — left side */}
-                  <div className="absolute left-0 top-0 bottom-0 z-10 flex items-center pointer-events-none">
-                    {/* Left gradient fade */}
-                    <div className="absolute inset-0 w-full bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
-                    <div className="relative px-5 sm:px-8 md:px-12">
+                  {/* Slogan overlay — bottom on mobile, left-center on desktop */}
+                  <div className="absolute left-0 right-0 sm:right-auto top-0 bottom-0 z-10 flex items-end sm:items-center pointer-events-none">
+                    {/* Gradient: bottom-up on mobile, left-right on desktop */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent sm:hidden" />
+                    <div className="absolute inset-0 w-full hidden sm:block bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
+                    <div className="relative px-5 sm:px-8 md:px-12 pb-6 sm:pb-0">
                       <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-white/50 mb-2 sm:mb-3">
                         Gold Standard Cars
                       </p>
