@@ -32,6 +32,7 @@ export const VehicleCard = memo(function VehicleCard({
 }: Props) {
   const specs = (product as any).specs || {};
   const inStock = (product.stock ?? 0) > 0;
+  const isInShipment = !!(product as any).isInShipment;
   const discount = getDiscount(product);
 
   const price =
@@ -86,8 +87,15 @@ export const VehicleCard = memo(function VehicleCard({
             </span>
           )}
 
+          {/* In Shipment badge */}
+          {isInShipment && (
+            <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-blue-600 text-white text-[9px] sm:text-[10px] font-bold px-2 py-1 rounded-full leading-none animate-pulse shadow-[0_0_8px_3px_rgba(37,99,235,0.7),0_0_20px_6px_rgba(37,99,235,0.35)]">
+              Arriving Soon
+            </div>
+          )}
+
           {/* Sold overlay */}
-          {!inStock && (
+          {!inStock && !isInShipment && (
             <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
               <span className="bg-white text-gray-900 text-xs font-bold px-4 py-1.5 rounded-full tracking-widest uppercase shadow-lg">
                 Sold

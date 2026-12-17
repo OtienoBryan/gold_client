@@ -11,6 +11,7 @@ import { createLazyComponent } from "@/components/LazyWrapper";
 import { resourcePreloader, CRITICAL_IMAGES, CRITICAL_ROUTES } from "@/services/preloader";
 import FloatingContactButtons from "@/components/FloatingContactButtons";
 import { InstallPrompt } from "@/components/InstallPrompt";
+import { GlowCursor } from "@/components/GlowCursor";
 
 // Tree-shaken out of production bundle entirely
 const PerformanceMonitor = import.meta.env.DEV
@@ -40,6 +41,7 @@ const Origin = createLazyComponent(() => import("./pages/Origin"), "Loading orig
 const Sitemap = createLazyComponent(() => import("./pages/Sitemap"), "Loading...");
 const Vehicles = createLazyComponent(() => import("./pages/Vehicles"), "Loading vehicles...");
 const About = createLazyComponent(() => import("./pages/About"), "Loading...");
+const ImportProcess = createLazyComponent(() => import("./pages/ImportProcess"), "Loading...");
 const NotFound = createLazyComponent(() => import("./pages/NotFound"), "Loading...");
 
 const queryClient = new QueryClient({
@@ -119,11 +121,13 @@ const App = () => {
                 <Route path="/login" element={<LoginRedirect />} />
                 <Route path="/vehicles" element={<Vehicles />} />
                 <Route path="/about" element={<About />} />
+                <Route path="/import-process" element={<ImportProcess />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
               <FloatingContactButtons />
               <InstallPrompt />
+              <GlowCursor />
               <PerformanceMonitor showMetrics={process.env.NODE_ENV === 'development'} />
               <DevTools />
             </BrowserRouter>

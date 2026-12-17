@@ -769,6 +769,11 @@ const Product = () => {
                       Holiday Special
                     </Badge>
                   )}
+                  {(product as any)?.isInShipment && (
+                    <Badge className="bg-blue-600 text-white text-xs px-2.5 py-1 rounded-full flex items-center gap-1 shadow-[0_0_10px_2px_rgba(37,99,235,0.4)] animate-pulse">
+                      In Shipment · Arriving Soon
+                    </Badge>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-3 flex-wrap">

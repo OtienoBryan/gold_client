@@ -556,6 +556,9 @@ const Navigation = () => {
               <Link to="/blog" className="text-white/80 hover:text-white text-sm font-medium transition-all whitespace-nowrap px-3 py-1.5 rounded-lg border border-white/20 hover:border-white/60 hover:shadow-[0_0_10px_rgba(255,255,255,0.2)]">
                 Blog
               </Link>
+              <Link to="/import-process" className="text-white/80 hover:text-white text-sm font-medium transition-all whitespace-nowrap px-3 py-1.5 rounded-lg border border-white/20 hover:border-white/60 hover:shadow-[0_0_10px_rgba(255,255,255,0.2)]">
+                How We Import
+              </Link>
               <Link to="/contact" className="text-white/80 hover:text-white text-sm font-medium transition-all whitespace-nowrap px-3 py-1.5 rounded-lg border border-white/20 hover:border-white/60 hover:shadow-[0_0_10px_rgba(255,255,255,0.2)]">
                 Contact
               </Link>
@@ -580,6 +583,7 @@ const Navigation = () => {
               {[
                 { label: "All Vehicles", to: "/vehicles" },
                 { label: "About Us", to: "/about" },
+                { label: "How We Import", to: "/import-process" },
                 { label: "Blog", to: "/blog" },
                 { label: "Contact", to: "/contact" },
               ].map(({ label, to }) => (
