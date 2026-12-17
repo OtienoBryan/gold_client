@@ -78,7 +78,7 @@ function arrowColor(theme: Theme) {
 }
 
 function ZigzagStep({ step, index, isLast, theme }: { step: typeof STEPS[0]; index: number; isLast: boolean; theme: Theme }) {
-  const { ref, vis } = useInView(0.08);
+  const { ref, vis } = useInView(0.15);
   const isLeft = index % 2 === 0;
 
   const glowColor = theme === "gold" ? "0 0 40px 8px rgba(234,179,8,0.35), 0 0 80px 20px rgba(234,179,8,0.15)"
@@ -89,11 +89,11 @@ function ZigzagStep({ step, index, isLast, theme }: { step: typeof STEPS[0]; ind
   const Card = ({ align }: { align: "left" | "right" }) => (
     <div
       className={`w-full rounded-xl sm:rounded-2xl overflow-hidden border group ${cardBg(theme)}`}
-      style={{ transition: `opacity .7s ease, transform .7s ease, box-shadow .3s ease`, opacity: vis ? 1 : 0, transform: vis ? "translateX(0)" : align === "left" ? "translateX(-30px)" : "translateX(30px)", boxShadow: glowColor }}
+      style={{ willChange: "transform, opacity", transition: `opacity .6s ease, transform .6s ease`, opacity: vis ? 1 : 0, transform: vis ? "translateY(0)" : "translateY(16px)", boxShadow: vis ? glowColor : "none" }}
     >
       {/* Image — compact on mobile */}
-      <div className="relative overflow-hidden h-36 sm:h-auto sm:aspect-[16/9]">
-        <img src={step.image} alt={step.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <div className="relative overflow-hidden h-36 sm:h-auto sm:aspect-[16/9] bg-gray-200">
+        <img src={step.image} alt={step.title} loading="eager" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         {/* Mobile: title overlay on image */}
         <div className="sm:hidden absolute bottom-0 inset-x-0 px-2 pb-1.5">
@@ -128,7 +128,7 @@ function ZigzagStep({ step, index, isLast, theme }: { step: typeof STEPS[0]; ind
 
           <div
             className={`relative z-10 w-7 h-7 sm:w-16 sm:h-16 rounded-full bg-yellow-500 border-2 sm:border-[5px] shadow-md sm:shadow-xl ring-2 sm:ring-4 flex items-center justify-center shrink-0 ${dotBorder(theme)} ${dotRing(theme)}`}
-            style={{ transition: `opacity .5s ease .2s, transform .5s ease .2s`, opacity: vis ? 1 : 0, transform: vis ? "scale(1)" : "scale(0.5)" }}
+            style={{ willChange: "transform, opacity", transition: `opacity .5s ease .15s, transform .5s ease .15s`, opacity: vis ? 1 : 0, transform: vis ? "scale(1)" : "scale(0.6)" }}
           >
             <span className="text-black font-black text-[9px] sm:text-lg leading-none">{step.number}</span>
           </div>
