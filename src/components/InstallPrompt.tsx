@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Download, X, Share } from "lucide-react";
+import { Download, X } from "lucide-react";
 
 function isIos() {
   return /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -12,24 +12,19 @@ function isInStandaloneMode() {
 
 export function InstallPrompt() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-  const [showIos, setShowIos] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
     if (isInStandaloneMode()) return;
 
-    if (isIos()) {
-      setShowIos(true);
-      return;
-    }
+    if (isIos()) return;
 
     const handler = (e: Event) => { e.preventDefault(); setDeferredPrompt(e); };
     window.addEventListener("beforeinstallprompt", handler);
     return () => window.removeEventListener("beforeinstallprompt", handler);
   }, []);
 
-  const visible = !dismissed && (!!deferredPrompt || showIos);
-  if (!visible) return null;
+  if (!deferredPrompt || dismissed) return null;
 
   const install = async () => {
     if (!deferredPrompt) return;
@@ -59,25 +54,17 @@ export function InstallPrompt() {
           {/* Text */}
           <div className="flex-1 min-w-0">
             <p className="text-white font-semibold text-sm leading-tight">Gold Standard Cars</p>
-            {showIos ? (
-              <p className="text-gray-400 text-xs leading-tight">
-                Tap <Share className="inline h-3 w-3 mb-0.5" /> then <strong className="text-white">Add to Home Screen</strong>
-              </p>
-            ) : (
-              <p className="text-gray-400 text-xs leading-tight">Add to your home screen</p>
-            )}
+            <p className="text-gray-400 text-xs leading-tight">Add to your home screen</p>
           </div>
 
-          {/* Install button (Android/Chrome only) */}
-          {!showIos && (
-            <button
-              onClick={install}
-              className="shrink-0 flex items-center gap-1.5 bg-yellow-500 hover:bg-yellow-400 active:scale-95 text-black font-bold text-xs px-3 py-2 rounded-xl transition-all"
-            >
-              <Download className="h-3.5 w-3.5" />
-              Install
-            </button>
-          )}
+          {/* Install button */}
+          <button
+            onClick={install}
+            className="shrink-0 flex items-center gap-1.5 bg-yellow-500 hover:bg-yellow-400 active:scale-95 text-black font-bold text-xs px-3 py-2 rounded-xl transition-all"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Install
+          </button>
 
           {/* Dismiss */}
           <button
