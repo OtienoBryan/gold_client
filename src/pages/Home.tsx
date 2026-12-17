@@ -663,7 +663,7 @@ const Home = memo(() => {
           {/* Full-width hero slider */}
           <div className="flex flex-col gap-2 sm:gap-3">
             <div
-              className="relative w-full overflow-hidden bg-gray-100 aspect-[16/9] sm:aspect-[16/8] lg:aspect-auto lg:h-[600px] group"
+              className="relative w-full overflow-hidden bg-gray-100 aspect-[16/9] sm:aspect-[16/7] lg:aspect-auto lg:h-[680px] group"
               onTouchStart={e => setTouchStartX(e.touches[0].clientX)}
               onTouchEnd={e => {
                 if (touchStartX === null || !sliders || sliders.length <= 1) return;
